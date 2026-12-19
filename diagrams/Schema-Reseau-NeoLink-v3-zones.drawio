@@ -1,0 +1,423 @@
+<mxfile host="app.diagrams.net"><diagram name="1 - Vue d ensemble" id="1---Vue-d-ensemble"><mxGraphModel dx="2870" dy="2420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root><mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ha1b-frame" value="SRV-FWL-1B, paire CARP (pare-feu inter-VLAN)" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="570" y="850" width="300" height="210" as="geometry" /></mxCell><mxCell id="VyqyDtGmdHGRxruJfoKi-155" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Firewall_02_128x128.png;labelPerimeter=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontStyle=1;" value="SRV-FWL-1B-1&lt;br&gt;actif, transit .251" vertex="1">
+          <mxGeometry height="110" width="110" x="740" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1b-n2" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Firewall_02_128x128.png;labelPerimeter=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontStyle=1;" value="SRV-FWL-1B-2&lt;br&gt;passif, transit .252" vertex="1">
+          <mxGeometry height="110" width="110" x="590" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1a-frame" value="SRV-FWL-1A, paire CARP (pare-feu extérieur)" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="570" y="590" width="300" height="210" as="geometry" /></mxCell><mxCell id="VyqyDtGmdHGRxruJfoKi-158" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Firewall_02_128x128.png;labelPerimeter=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontStyle=1;" value="SRV-FWL-1A-1&lt;br&gt;actif, transit .249" vertex="1">
+          <mxGeometry height="110" width="110" x="740" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1a-n2" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Firewall_02_128x128.png;labelPerimeter=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontStyle=1;" value="SRV-FWL-1A-2&lt;br&gt;passif, transit .250" vertex="1">
+          <mxGeometry height="110" width="110" x="590" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-166" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-153" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ha1a-frame" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-169" edge="1" parent="1" source="ha1b-frame" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ha1a-frame" value="Transit 10.255.255.248/29&lt;br&gt;(VIP 1A .253, 1B .254)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-172" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-151" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ha1b-frame" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-173" parent="1" style="image;aspect=fixed;perimeter=ellipsePerimeter;html=1;align=center;shadow=0;dashed=0;spacingTop=3;image=img/lib/active_directory/internet_cloud.svg;points=[[0.522,0,0],[0.57,1,0],[0,0.562,0],[1,0.556,0],[0.905,0.274,0],[0.917,0.785,0],[0.1,0.872,0],[0.14,0.151,0]];labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="157.5" width="250" x="1080" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-174" edge="1" parent="1" source="ha1a-frame" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="VyqyDtGmdHGRxruJfoKi-173" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-176" parent="1" style="image;html=1;image=img/lib/clip_art/networking/Firewall_02_128x128.png;labelPerimeter=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontStyle=1;" value="SRV-FWL-2A&lt;br&gt;Pare-feu atelier (pfSense)" vertex="1">
+          <mxGeometry height="160" width="160" x="700" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-177" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-173" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="VyqyDtGmdHGRxruJfoKi-176" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-271" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="VyqyDtGmdHGRxruJfoKi-267" value="" source="VyqyDtGmdHGRxruJfoKi-176">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-275" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-176" style="shape=flexArrow;endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Tunnel IPsec site à site&lt;br&gt;10.1.0.0/16 &amp;lt;-&amp;gt; 10.2.0.0/16" target="ha1a-frame">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-278" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="190" width="197.05" x="960" as="geometry" y="620" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-277" parent="VyqyDtGmdHGRxruJfoKi-278" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="190" width="197.05" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-274" parent="VyqyDtGmdHGRxruJfoKi-278" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/carbon-icons/1/VPN.svg;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="50" width="50" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-279" parent="VyqyDtGmdHGRxruJfoKi-278" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Accès restreint aux :&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;- Serveurs fichiers depuis VLAN 80&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- Réplication AD&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- Réplication Backup&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- Trapper Zabbix + GLPI&lt;/div&gt;&lt;div style=&quot;text-align: left;&quot;&gt;- IT pour administration (SSH/RDP)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="118.75" width="197.05" y="71.25" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-153" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="200" width="480" x="20" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-152" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="130" width="197.05" x="330" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-132" parent="VyqyDtGmdHGRxruJfoKi-152" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="197.05" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-133" parent="VyqyDtGmdHGRxruJfoKi-152" style="text;whiteSpace=wrap;html=1;align=center;" value="VLAN 200 - WiFi Invité - 192.168.200.0/24" vertex="1">
+          <mxGeometry height="32.5" width="197.05" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-134" parent="VyqyDtGmdHGRxruJfoKi-152" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#434445;aspect=fixed;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.vvd.wi_fi;labelPerimeter=1;" value="Internet uniquement&lt;br&gt;DHCP par SRV-FWL-1A" vertex="1">
+          <mxGeometry height="48.981562763047144" width="48.981562763047144" x="69.93483636363636" y="39.056875000000005" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-154" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="DMZ - Site Principal - 172.16.1.0/24 (passerelle 172.16.1.254)" vertex="1">
+          <mxGeometry height="24" width="480" x="20" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-150" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="520" as="geometry" x="520" y="1080" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-151" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1" value="LAN - Site Principal - 10.1.0.0/16 (détail page 2)" vertex="1">
+          <mxGeometry height="30" width="520" as="geometry" x="520" y="1095" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-267" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="60" width="520" as="geometry" x="520" y="20" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-268" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="LAN - Site Atelier - 10.2.0.0/16 (détail page 3)" vertex="1">
+          <mxGeometry height="30" width="520" as="geometry" x="520" y="35" />
+        </mxCell>
+        <mxCell id="cesi-1" parent="1" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-WEB" vertex="1">
+          <mxGeometry height="45" width="60" x="230" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="cesi-2" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-152" style="endArrow=classic;startArrow=classic;html=1;rounded=0;" target="ha1a-frame" value="Interface guest&lt;br&gt;192.168.200.254">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cesi-5" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.laptop;" value="Utilisateurs nomades&lt;br&gt;VPN 10.1.250.0/24" vertex="1">
+          <mxGeometry height="40" width="60" x="930" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cesi-6" edge="1" parent="1" source="cesi-5" style="endArrow=classic;html=1;dashed=1;strokeColor=#d79b00;" target="ha1a-frame" value="VPN nomade">
+          <mxGeometry relative="1" as="geometry">
+            </mxGeometry>
+        </mxCell>
+      <mxCell id="ha1a-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-158" target="ha1a-n2"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="ha1b-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="VyqyDtGmdHGRxruJfoKi-155" target="ha1b-n2"><mxGeometry relative="1" as="geometry" /></mxCell></root></mxGraphModel>
+  </diagram><diagram name="2 - LAN Siege" id="2---LAN-Siege"><mxGraphModel dx="2870" dy="2420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root><mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-11" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="670" width="1290" x="20.0" y="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-150" parent="VLI6cndQ5TMOr28ZvNw0-11" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="670" width="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-151" parent="VLI6cndQ5TMOr28ZvNw0-11" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1" value="LAN - Site Principal - 10.1.0.0/16" vertex="1">
+          <mxGeometry height="30" width="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-74" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="310" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-69" parent="VyqyDtGmdHGRxruJfoKi-74" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-70" parent="VyqyDtGmdHGRxruJfoKi-74" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 20 - Direction - 10.1.20.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-71" parent="VyqyDtGmdHGRxruJfoKi-74" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-73" parent="VyqyDtGmdHGRxruJfoKi-74" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-90" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="550" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-91" parent="VyqyDtGmdHGRxruJfoKi-90" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-92" parent="VyqyDtGmdHGRxruJfoKi-90" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 60 - B. Etudes - 10.1.60.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-93" parent="VyqyDtGmdHGRxruJfoKi-90" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-94" parent="VyqyDtGmdHGRxruJfoKi-90" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-95" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="790" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-96" parent="VyqyDtGmdHGRxruJfoKi-95" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-97" parent="VyqyDtGmdHGRxruJfoKi-95" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 70 - S. Tech. - 10.1.70.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-98" parent="VyqyDtGmdHGRxruJfoKi-95" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-99" parent="VyqyDtGmdHGRxruJfoKi-95" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-110" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="1030" y="50.139999999999986" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-111" parent="VyqyDtGmdHGRxruJfoKi-110" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-112" parent="VyqyDtGmdHGRxruJfoKi-110" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 160 - Printer - 10.1.160.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-115" parent="VyqyDtGmdHGRxruJfoKi-110" style="fillColorStyles=neutralFill;neutralFill=#9DA6A8;shape=mxgraph.networks2.icon;aspect=fixed;fillColor=#EDEDED;strokeColor=#000000;gradientColor=#5B6163;network2IconShadow=1;network2bgFillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;network2Icon=mxgraph.networks2.printer;network2IconW=1;network2IconH=1.04;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="83.2" width="80" x="70" y="38.4" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-85" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="548.53" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-86" parent="VyqyDtGmdHGRxruJfoKi-85" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-87" parent="VyqyDtGmdHGRxruJfoKi-85" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 50 - Commerce - 10.1.50.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-88" parent="VyqyDtGmdHGRxruJfoKi-85" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-89" parent="VyqyDtGmdHGRxruJfoKi-85" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-282" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="790" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-283" parent="VyqyDtGmdHGRxruJfoKi-282" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-284" parent="VyqyDtGmdHGRxruJfoKi-282" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 90 - IT - 10.1.90.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-285" parent="VyqyDtGmdHGRxruJfoKi-282" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-286" parent="VyqyDtGmdHGRxruJfoKi-282" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-302" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="230" x="310" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-280" parent="VyqyDtGmdHGRxruJfoKi-302" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="160" width="219.91050598539027" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-281" parent="VyqyDtGmdHGRxruJfoKi-302" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="VLAN 11 - Backup - 10.1.11.0/24" vertex="1">
+          <mxGeometry height="36.92307692307693" width="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-60" parent="VyqyDtGmdHGRxruJfoKi-302" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-BCK-01&lt;br&gt;.1" vertex="1">
+          <mxGeometry height="50" width="39" x="90.46000000000001" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-303" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="790" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-304" parent="VyqyDtGmdHGRxruJfoKi-303" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-305" parent="VyqyDtGmdHGRxruJfoKi-303" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 100 - Administration - 10.1.100.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-29" parent="VyqyDtGmdHGRxruJfoKi-303" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-ADMIN&lt;br&gt;.1" vertex="1">
+          <mxGeometry height="50" width="39" x="90.49999999999997" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-vlan12" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="230" x="1030" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-vlan12-Ki-280" parent="v2-vlan12" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="160" width="219.91050598539027" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-vlan12-Ki-281" parent="v2-vlan12" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="VLAN 12 - Journaux - 10.1.12.0/24" vertex="1">
+          <mxGeometry height="36.92307692307693" width="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-38" parent="v2-vlan12" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-RSYSLOG&lt;br&gt;.1" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="80" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-7" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="580" width="261.47" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-6" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-7" style="group" value="" vertex="1">
+          <mxGeometry height="580" width="250" x="11.470000000000027" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-65" parent="VLI6cndQ5TMOr28ZvNw0-6" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="580" width="250" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-48" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-FILES-02&lt;br&gt;.31" vertex="1">
+          <mxGeometry height="34.872583562415855" width="27.201703246814237" x="156.53250000000003" y="45.60792439565202" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-61" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-WDS&lt;br&gt;.43" vertex="1">
+          <mxGeometry height="34.872583562415855" width="27.201703246814237" x="40.532500000000056" y="193.99328159645225" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-37" parent="VLI6cndQ5TMOr28ZvNw0-6" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-DOCKER&lt;br&gt;.40, Zabbix, GLPI" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="148.04000000000002" y="267.2696784922395" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-47" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-FILES-01&lt;br&gt;.30" vertex="1">
+          <mxGeometry height="34.872583562415855" width="27.201703246814237" x="40.53250000000003" y="45.604753663944706" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-36" parent="VLI6cndQ5TMOr28ZvNw0-6" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-PROXY&lt;br&gt;.50" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="148.03999999999996" y="437.37822616407976" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-1" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-DC-01&lt;br&gt;.1" vertex="1">
+          <mxGeometry height="34.872583562415855" width="27.201703246814237" x="40.53" y="119.99636363636364" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-2" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-DC-02&lt;br&gt;.2" vertex="1">
+          <mxGeometry height="34.872583562415855" width="27.201703246814237" x="155.0600000000001" y="120.00155210643015" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-23" parent="VLI6cndQ5TMOr28ZvNw0-6" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-DHCP-01&lt;br&gt;.20" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="30.49000000000001" y="359" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-24" parent="VLI6cndQ5TMOr28ZvNw0-6" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-DHCP-02&lt;br&gt;.21" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="148.03999999999996" y="359" as="geometry" />
+        </mxCell>
+        <mxCell id="cesi-3" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-SUBCA&lt;br&gt;.11" vertex="1">
+          <mxGeometry height="34.87" width="27.2" x="156.53" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="YOVMs81VHb1C0Zh6drfr-2" parent="VLI6cndQ5TMOr28ZvNw0-6" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-ROOTCA&lt;br&gt;(hors réseau)" vertex="1">
+          <mxGeometry height="34.87" width="27.2" x="40.52999999999997" y="272.55999999999995" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-67" parent="VLI6cndQ5TMOr28ZvNw0-7" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="VLAN 10 - Serveurs - 10.1.10.0/24" vertex="1">
+          <mxGeometry height="27.4390243902439" width="261.47" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-8" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="1030" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-122" parent="VLI6cndQ5TMOr28ZvNw0-8" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-123" parent="VLI6cndQ5TMOr28ZvNw0-8" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 170 - WiFi - 10.1.170.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-126" parent="VLI6cndQ5TMOr28ZvNw0-8" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#434445;aspect=fixed;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.vvd.wi_fi;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="63.85" width="63.85" x="78.08" y="48.07" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-9" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="550" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-81" parent="VLI6cndQ5TMOr28ZvNw0-9" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-82" parent="VLI6cndQ5TMOr28ZvNw0-9" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 40 - Compta - 10.1.40.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-83" parent="VLI6cndQ5TMOr28ZvNw0-9" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-84" parent="VLI6cndQ5TMOr28ZvNw0-9" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-10" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-11" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="310" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-76" parent="VLI6cndQ5TMOr28ZvNw0-10" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-77" parent="VLI6cndQ5TMOr28ZvNw0-10" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 30 - RH - 10.1.30.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-78" parent="VLI6cndQ5TMOr28ZvNw0-10" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-79" parent="VLI6cndQ5TMOr28ZvNw0-10" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        </root></mxGraphModel>
+  </diagram><diagram name="3 - LAN Atelier" id="3---LAN-Atelier"><mxGraphModel dx="2870" dy="2420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root><mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-17" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="520" width="800" x="20.0" y="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-267" parent="VLI6cndQ5TMOr28ZvNw0-17" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="520" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-231" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="240.42000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-232" parent="VyqyDtGmdHGRxruJfoKi-231" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-233" parent="VyqyDtGmdHGRxruJfoKi-231" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 80 - Atelier - 10.2.80.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-234" parent="VyqyDtGmdHGRxruJfoKi-231" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-235" parent="VyqyDtGmdHGRxruJfoKi-231" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-241" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="550" y="54.67000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-242" parent="VyqyDtGmdHGRxruJfoKi-241" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-243" parent="VyqyDtGmdHGRxruJfoKi-241" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 160 - Printer - 10.2.160.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-244" parent="VyqyDtGmdHGRxruJfoKi-241" style="fillColorStyles=neutralFill;neutralFill=#9DA6A8;shape=mxgraph.networks2.icon;aspect=fixed;fillColor=#EDEDED;strokeColor=#000000;gradientColor=#5B6163;network2IconShadow=1;network2bgFillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;network2Icon=mxgraph.networks2.printer;network2IconW=1;network2IconH=1.04;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="83.2" width="80" x="70" y="38.4" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-245" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="550" y="234.67000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-246" parent="VyqyDtGmdHGRxruJfoKi-245" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-247" parent="VyqyDtGmdHGRxruJfoKi-245" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 170 - WiFi - 10.2.170.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-248" parent="VyqyDtGmdHGRxruJfoKi-245" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#434445;aspect=fixed;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.vvd.wi_fi;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="63.85" width="63.85" x="78.08" y="48.07" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-268" parent="VLI6cndQ5TMOr28ZvNw0-17" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="LAN - Site Atelier - 10.2.0.0/16" vertex="1">
+          <mxGeometry height="30" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-ot" parent="VLI6cndQ5TMOr28ZvNw0-17" vertex="1" value="VLAN OT - Bancs de test et équipements clients&lt;br&gt;Forêt séparée neolink-atelier.internal (approbation à sens unique)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#e1d5e7;strokeColor=#9673a6;"><mxGeometry x="20" y="430" width="750" height="70" as="geometry" /></mxCell><mxCell id="VyqyDtGmdHGRxruJfoKi-314" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="261.47" x="20" y="254.67000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-315" parent="VyqyDtGmdHGRxruJfoKi-314" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="140" width="250" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-316" parent="VyqyDtGmdHGRxruJfoKi-314" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="VLAN 11 - Backup - 10.2.11.0/24" vertex="1">
+          <mxGeometry height="32.307692307692314" width="261.47" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-317" parent="VyqyDtGmdHGRxruJfoKi-314" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-BCK-02&lt;br&gt;.1" vertex="1">
+          <mxGeometry height="36.79570397946085" width="28.701797175866492" x="114.33249999999998" y="47.352307692307726" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-320" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="160" width="220" x="300" y="54.67000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-321" parent="VyqyDtGmdHGRxruJfoKi-320" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;br&gt;&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-322" parent="VyqyDtGmdHGRxruJfoKi-320" style="text;whiteSpace=wrap;html=1;align=center;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;VLAN 100 - Administration - 10.2.100.0/24&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="220" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-323" parent="VyqyDtGmdHGRxruJfoKi-320" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.devices.workstation_pc;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="70.84" width="60" x="20" y="44.57999999999993" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-324" parent="VyqyDtGmdHGRxruJfoKi-320" style="verticalLabelPosition=bottom;sketch=0;aspect=fixed;html=1;verticalAlign=top;strokeColor=none;align=center;outlineConnect=0;shape=mxgraph.citrix.laptop_1;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="67.69" width="80" x="120" y="46.15999999999997" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-16" connectable="0" parent="VLI6cndQ5TMOr28ZvNw0-17" style="group" value="" vertex="1">
+          <mxGeometry height="180" width="250" x="20" y="54.67000000000007" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-185" parent="VLI6cndQ5TMOr28ZvNw0-16" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="180" width="250" as="geometry" />
+        </mxCell>
+        <mxCell id="VyqyDtGmdHGRxruJfoKi-186" parent="VLI6cndQ5TMOr28ZvNw0-16" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="VLAN 10 - Serveurs - 10.2.10.0/24" vertex="1">
+          <mxGeometry height="20.72727272727273" width="250" as="geometry" />
+        </mxCell>
+        <mxCell id="VLI6cndQ5TMOr28ZvNw0-13" parent="VLI6cndQ5TMOr28ZvNw0-16" style="sketch=0;aspect=fixed;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;fillColor=#00188D;shape=mxgraph.mscae.enterprise.windows_server;labelPerimeter=1;" value="SRV-DC-03&lt;br&gt;.1, RODC + DNS" vertex="1">
+          <mxGeometry height="46" width="36" x="40" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-dhcp03" parent="VLI6cndQ5TMOr28ZvNw0-16" style="shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#EF8F21;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.veeam.linux;labelPerimeter=1;" value="SRV-DHCP-03&lt;br&gt;.20" vertex="1">
+          <mxGeometry height="45.453159645232816" width="60" x="160" y="55" as="geometry" />
+        </mxCell>
+        </root></mxGraphModel>
+  </diagram></mxfile>

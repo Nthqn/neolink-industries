@@ -1,0 +1,178 @@
+# /opt/docker/compose.yaml : SRV-DOCKER (10.1.10.40), Zabbix 8.0 LTS + GLPI 11.0 + proxy nginx
+# Basé sur zabbix/zabbix-docker (branche 8.0) et glpi-project/docker-images
+# Mots de passe dans /opt/docker/.env (root, 600)
+name: neolink
+
+services:
+  # ---------- Zabbix ----------
+  zabbix-db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${ZBX_DB_USER}
+      POSTGRES_PASSWORD: ${ZBX_DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    volumes:
+      - zabbix-db:/var/lib/postgresql
+    tmpfs: /tmp
+    stop_grace_period: 1m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks: [zbx-db]
+
+  zabbix-db-init:            # crée ou met à jour le schéma puis s'arrête (nouveauté 8.0)
+    image: zabbix/zabbix-server-pgsql:alpine-8.0-latest
+    command: init_db_only
+    restart: "no"
+    init: true
+    read_only: true
+    environment: &zbx_db_env
+      DB_SERVER_HOST: zabbix-db
+      POSTGRES_USER: ${ZBX_DB_USER}
+      POSTGRES_PASSWORD: ${ZBX_DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    tmpfs: [/tmp, /run/zabbix/secrets_internal]
+    depends_on:
+      zabbix-db: {condition: service_healthy}
+    networks: [zbx-db]
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-8.0-latest
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: *zbx_db_env
+      ZBX_ENABLE_SNMP_TRAPS: "true"
+    ports:
+      - "10051:10051"          # agents actifs (règle 14)
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - snmptraps:/var/lib/zabbix/snmptraps:ro
+    tmpfs: [/tmp, /run/zabbix/secrets_internal]
+    ulimits:
+      nproc: 65535
+      nofile: {soft: 20000, hard: 40000}
+    sysctls:
+      - net.ipv4.ip_local_port_range=1024 64999
+      - net.ipv4.conf.all.accept_redirects=0
+      - net.ipv4.conf.all.secure_redirects=0
+      - net.ipv4.conf.all.send_redirects=0
+    depends_on:
+      zabbix-db-init: {condition: service_completed_successfully}
+      zabbix-db: {condition: service_healthy}
+    networks: [zbx-db, zbx]
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-8.0-latest
+    restart: unless-stopped
+    environment:
+      <<: *zbx_db_env
+      ZBX_SERVER_HOST: zabbix-server
+      ZBX_SERVER_NAME: NeoLink
+      PHP_TZ: Europe/Paris
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro   # racine + AC NeoLink (LDAPS)
+      - ./ldap/ldap.conf:/etc/openldap/ldap.conf:ro                                  # Alpine
+      - ./ldap/ldap.conf:/etc/ldap/ldap.conf:ro                                      # Debian
+    tmpfs: [/tmp, /run/zabbix/secrets_internal, "/var/lib/php/session:mode=1777"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/ping"]
+      interval: 1m30s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      zabbix-db-init: {condition: service_completed_successfully}
+      zabbix-db: {condition: service_healthy}
+    networks: [zbx-db, zbx, web]
+
+  zabbix-agent2:             # supervise l'hôte SRV-DOCKER lui-même
+    image: zabbix/zabbix-agent2:alpine-8.0-latest
+    restart: unless-stopped
+    init: true
+    privileged: true
+    pid: host
+    environment:
+      ZBX_HOSTNAME: SRV-DOCKER
+      ZBX_SERVER_HOST: zabbix-server
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    tmpfs: [/tmp, /run/zabbix/secrets_internal]
+    networks: [zbx]
+
+  zabbix-snmptraps:
+    image: zabbix/zabbix-snmptraps:alpine-8.0-latest
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "162:1162/udp"         # alertes SNMP des équipements (règle 14)
+    volumes:
+      - snmptraps:/var/lib/zabbix/snmptraps:rw
+      - snmptrapd-config:/var/lib/zabbix/snmptrapd_config:rw
+    networks: [zbx]
+
+  # ---------- GLPI ----------
+  glpi-db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: ${GLPI_DB_NAME}
+      MARIADB_USER: ${GLPI_DB_USER}
+      MARIADB_PASSWORD: ${GLPI_DB_PASSWORD}
+    volumes:
+      - glpi-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks: [glpi-db]
+
+  glpi:
+    image: glpi/glpi:11.0
+    restart: unless-stopped
+    environment:
+      GLPI_DB_HOST: glpi-db
+      GLPI_DB_PORT: "3306"
+      GLPI_DB_NAME: ${GLPI_DB_NAME}
+      GLPI_DB_USER: ${GLPI_DB_USER}
+      GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD}
+    volumes:
+      - glpi-data:/var/glpi
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro   # racine + AC NeoLink (LDAPS)
+      - ./ldap/ldap.conf:/etc/openldap/ldap.conf:ro                                  # Alpine
+      - ./ldap/ldap.conf:/etc/ldap/ldap.conf:ro                                      # Debian
+    depends_on:
+      glpi-db: {condition: service_healthy}
+    networks: [glpi-db, web]
+
+  # ---------- Proxy inverse ----------
+  proxy:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"                # phase 1 en HTTP, 443 ajouté avec le certificat de SRV-SUBCA
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on: [zabbix-web, glpi]
+    networks: [web]
+
+networks:
+  zbx-db:  {internal: true}    # bases sans accès extérieur
+  glpi-db: {internal: true}
+  zbx: {}
+  web: {}
+
+volumes:
+  zabbix-db:
+  snmptraps:
+  snmptrapd-config:
+  glpi-db:
+  glpi-data:

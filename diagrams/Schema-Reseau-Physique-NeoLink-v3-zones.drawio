@@ -1,0 +1,542 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="1 - Interconnexion WAN" id="1---Interconnexion-W">
+    <mxGraphModel dx="1515" dy="990" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c6" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;" value="&lt;b&gt;Internet&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="190" x="255" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.laptop;" value="&lt;b&gt;Utilisateurs nomades&lt;/b&gt;&lt;br&gt;VPN 10.1.250.0/24" vertex="1">
+          <mxGeometry height="38" width="55" x="760" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;BOX-OPA-SIEGE&lt;/b&gt;&lt;br&gt;opérateur A, fibre" vertex="1">
+          <mxGeometry height="32" width="50" x="175" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;BOX-OPB-SIEGE&lt;/b&gt;&lt;br&gt;opérateur B, fibre" vertex="1">
+          <mxGeometry height="32" width="50" x="475" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" source="c6" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" connectable="0" parent="c10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Opérateur A" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="c6" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" connectable="0" parent="c12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Opérateur B" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ha1a-frame" value="Paire CARP SRV-FWL-1A" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="230" y="590" width="350" height="150" as="geometry" /></mxCell><mxCell id="c14" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-1A-1&lt;/b&gt;&lt;br&gt;actif, .249" vertex="1">
+          <mxGeometry height="100" width="48" x="326" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1a-n2" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=middle;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;;labelPosition=right;align=left;" value="&lt;b&gt;SRV-FWL-1A-2&lt;/b&gt;&lt;br&gt;passif, .250" vertex="1">
+          <mxGeometry height="100" width="48" x="440" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c8" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="ha1a-frame" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" connectable="0" parent="c15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN1" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="c9" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="ha1a-frame" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" connectable="0" parent="c17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN2" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c7" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#d79b00;strokeWidth=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=1;entryY=0.75;" target="ha1a-frame" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="787" y="702" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" connectable="0" parent="c19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="VPN nomade" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ha1b-frame" value="Paire CARP SRV-FWL-1B" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="230" y="820" width="350" height="130" as="geometry" /></mxCell><mxCell id="c26" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-1B-1&lt;/b&gt;&lt;br&gt;actif, .251" vertex="1">
+          <mxGeometry height="80" width="38" x="331" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1b-n2" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=middle;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;;labelPosition=right;align=left;" value="&lt;b&gt;SRV-FWL-1B-2&lt;/b&gt;&lt;br&gt;passif, .252" vertex="1">
+          <mxGeometry height="80" width="38" x="445" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="ha1a-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="ha1b-frame" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" connectable="0" parent="c27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Transit 10.255.255.248/29" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c99" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;BOX-OPA-ATELIER&lt;/b&gt;&lt;br&gt;opérateur A, fibre" vertex="1">
+          <mxGeometry height="32" width="50" x="175" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;RTR-4G-ATELIER&lt;/b&gt;&lt;br&gt;opérateur B, 4G/5G" vertex="1">
+          <mxGeometry height="32" width="50" x="475" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" edge="1" parent="1" source="c6" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c99" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" connectable="0" parent="c101" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Opérateur A" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c103" edge="1" parent="1" source="c6" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c100" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" connectable="0" parent="c103" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Opérateur B" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c105" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-2A&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="48" x="326" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" edge="1" parent="1" source="c99" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c105" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" connectable="0" parent="c106" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN1" vertex="1">
+          <mxGeometry relative="1" x="0.7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" edge="1" parent="1" source="c100" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c105" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" connectable="0" parent="c108" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN2" vertex="1">
+          <mxGeometry relative="1" x="0.7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c130" edge="1" parent="1" source="ha1a-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#9673a6;strokeWidth=2;fontColor=#5b3b7a;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;entryX=1;entryY=0.15;" target="c105" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="627" />
+              <mxPoint x="650" y="35" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c131" connectable="0" parent="c130" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Tunnels IPsec&lt;br&gt;principal via opérateur A&lt;br&gt;secours via opérateur B" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="ha1a-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c14" target="ha1a-n2"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="ha1b-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c26" target="ha1b-n2"><mxGeometry relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 - Siege coeur et serveurs" id="2---Siege-coeur-et-s">
+    <mxGraphModel dx="1635" dy="1068" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#8c8c8c;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;dashed=1;arcSize=3;" value="&lt;b&gt;DMZ 172.16.1.0/24&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="330" x="20.0" y="20.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8c8c8c;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;dashed=1;arcSize=3;" value="&lt;b&gt;Baie A, hôte Hyper-V SRV-HV-01&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;hôte 10.1.100.11, carte de gestion .21&lt;/span&gt;" vertex="1">
+          <mxGeometry height="355.0" width="330" x="20.0" y="370.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8c8c8c;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;dashed=1;arcSize=3;" value="&lt;b&gt;Baie B, hôte Hyper-V SRV-HV-02&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;hôte 10.1.100.12, carte de gestion .22&lt;/span&gt;" vertex="1">
+          <mxGeometry height="355.0" width="330" x="940.0" y="370.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1a-frame" value="Paire CARP SRV-FWL-1A" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="470" y="5" width="330" height="130" as="geometry" /></mxCell><mxCell id="c14" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-1A-1&lt;/b&gt;&lt;br&gt;actif, .249" vertex="1">
+          <mxGeometry height="100" width="48" x="570" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1a-n2" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=middle;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;;labelPosition=right;align=left;" value="&lt;b&gt;SRV-FWL-1A-2&lt;/b&gt;&lt;br&gt;passif, .250" vertex="1">
+          <mxGeometry height="100" width="48" x="680" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.workgroup_switch;" value="&lt;b&gt;SW-DMZ&lt;/b&gt;&lt;br&gt;172.16.1.250" vertex="1">
+          <mxGeometry height="32" width="64" x="230.0" y="150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.servers.www_server;" value="&lt;b&gt;SRV-WEB&lt;/b&gt;&lt;br&gt;172.16.1.10&lt;br&gt;(publié sur l'IP publique)" vertex="1">
+          <mxGeometry height="55" width="40" x="110.0" y="138.5" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="ha1a-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="c21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" connectable="0" parent="c23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="DMZ" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c21" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1b-frame" value="Paire CARP SRV-FWL-1B" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#c55a11;strokeWidth=1.5;verticalAlign=top;align=center;html=1;fontStyle=1;fontSize=11;fontColor=#c55a11;" vertex="1" parent="1"><mxGeometry x="470" y="215" width="330" height="120" as="geometry" /></mxCell><mxCell id="c26" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-1B-1&lt;/b&gt;&lt;br&gt;actif, .251" vertex="1">
+          <mxGeometry height="80" width="38" x="575" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="ha1b-n2" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=middle;verticalAlign=middle;spacingRight=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;;labelPosition=right;align=left;" value="&lt;b&gt;SRV-FWL-1B-2&lt;/b&gt;&lt;br&gt;passif, .252" vertex="1">
+          <mxGeometry height="80" width="38" x="685" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="ha1a-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="ha1b-frame" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" connectable="0" parent="c27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Transit 10.255.255.248/29" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.layer_3_switch;" value="&lt;b&gt;SW-CORE-1&lt;/b&gt;&lt;br&gt;racine STP&lt;br&gt;10.1.100.31" vertex="1">
+          <mxGeometry height="64" width="64" x="430.0" y="470.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.layer_3_switch;" value="&lt;b&gt;SW-CORE-2&lt;/b&gt;&lt;br&gt;10.1.100.32" vertex="1">
+          <mxGeometry height="64" width="64" x="740.0" y="470.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="ha1b-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c29" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=4;" target="c30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" connectable="0" parent="c33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Agrégat de 2 liens (LACP)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="ha1a-frame" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#b85450;" target="c30" value="">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" connectable="0" parent="c35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="VLAN 200 invité" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DC-01&lt;/b&gt;&lt;br&gt;10.1.10.1, AD + DNS" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="425.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c37" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DHCP-01&lt;/b&gt;&lt;br&gt;10.1.10.20" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="471.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c39" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-FILES-01&lt;/b&gt;&lt;br&gt;10.1.10.30" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="517.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c41" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DOCKER&lt;/b&gt;&lt;br&gt;10.1.10.40, Zabbix + GLPI" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="563.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c43" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-RSYSLOG&lt;/b&gt;&lt;br&gt;10.1.12.1, VLAN 12" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="609.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c45" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-SUBCA&lt;/b&gt;&lt;br&gt;10.1.10.11" vertex="1">
+          <mxGeometry height="38" width="28" x="280.0" y="655.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c47" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=10;" value="&lt;i&gt;SRV-ROOTCA, VM éteinte sans carte réseau&lt;/i&gt;" vertex="1">
+          <mxGeometry height="20" width="310" x="30.0" y="700.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DC-02&lt;/b&gt;&lt;br&gt;10.1.10.2, AD + DNS" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="422.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c50" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DHCP-02&lt;/b&gt;&lt;br&gt;10.1.10.21" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="464.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c52" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-FILES-02&lt;/b&gt;&lt;br&gt;10.1.10.31" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="506.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c54" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-PROXY&lt;/b&gt;&lt;br&gt;10.1.10.50" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="548.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c56" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-WDS&lt;/b&gt;&lt;br&gt;10.1.10.43" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="590.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c58" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-BCK-01&lt;/b&gt;&lt;br&gt;10.1.11.1, VLAN 11, physique" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="632.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c60" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacing=6;outlineConnect=0;fontSize=10;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-ADMIN&lt;/b&gt;&lt;br&gt;10.1.100.1, VLAN 100" vertex="1">
+          <mxGeometry height="36" width="28" x="980.0" y="674.0" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;strokeColor=#5b7fa6;" target="c62" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dW6IdJXBRrTv8qNwGYYJ-1" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#9e9e9e;strokeWidth=1;entryX=0.75;entryY=0.91;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" target="ha1b-frame" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1137" y="630" as="sourcePoint" />
+            <mxPoint x="690" y="861" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="ha1a-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c14" target="ha1a-n2"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="ha1b-sync" value="pfsync" style="endArrow=none;html=1;dashed=1;dashPattern=2 2;strokeColor=#c55a11;strokeWidth=1.5;fontSize=9;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c26" target="ha1b-n2"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="s2d-link" value="S2D et migration à chaud, 2 × 25 GbE en direct" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;strokeColor=#2E7D32;strokeWidth=3;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=0;entryY=0.95;entryDx=0;entryDy=0;fontSize=11;fontColor=#2E7D32;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c3" target="c4"><mxGeometry relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 - Siege acces et postes" id="3---Siege-acces-et-p">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" pageScale="1" pageWidth="1450" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c29" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.layer_3_switch;" value="&lt;b&gt;SW-CORE-1&lt;/b&gt;&lt;br&gt;racine STP&lt;br&gt;10.1.100.31" vertex="1">
+          <mxGeometry height="64" width="64" x="340" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.layer_3_switch;" value="&lt;b&gt;SW-CORE-2&lt;/b&gt;&lt;br&gt;10.1.100.32" vertex="1">
+          <mxGeometry height="64" width="64" x="650" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=4;" target="c30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" connectable="0" parent="c33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="Agrégat de 2 liens (LACP)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.workgroup_switch;" value="&lt;b&gt;SW-ACC-1&lt;/b&gt;&lt;br&gt;10.1.100.33" vertex="1">
+          <mxGeometry height="32" width="64" x="140" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c64" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#9e9e9e;strokeWidth=1;" target="c64" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.workgroup_switch;" value="&lt;b&gt;SW-ACC-2&lt;/b&gt;&lt;br&gt;10.1.100.34" vertex="1">
+          <mxGeometry height="32" width="64" x="450" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c67" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#9e9e9e;strokeWidth=1;" target="c67" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.workgroup_switch;" value="&lt;b&gt;SW-ACC-3&lt;/b&gt;&lt;br&gt;10.1.100.35" vertex="1">
+          <mxGeometry height="32" width="64" x="890" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" edge="1" parent="1" source="c29" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c70" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" edge="1" parent="1" source="c30" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeColor=#9e9e9e;strokeWidth=1;" target="c70" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes Direction&lt;/b&gt;&lt;br&gt;VLAN 20" vertex="1">
+          <mxGeometry height="38" width="48" x="20" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" edge="1" parent="1" source="c64" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c73" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes RH&lt;/b&gt;&lt;br&gt;VLAN 30" vertex="1">
+          <mxGeometry height="38" width="48" x="130" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" edge="1" parent="1" source="c64" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c75" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes Compta&lt;/b&gt;&lt;br&gt;VLAN 40" vertex="1">
+          <mxGeometry height="38" width="48" x="235" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" edge="1" parent="1" source="c64" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c77" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes Commerce&lt;/b&gt;&lt;br&gt;VLAN 50" vertex="1">
+          <mxGeometry height="38" width="48" x="330" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" edge="1" parent="1" source="c67" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c79" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes B. Études&lt;/b&gt;&lt;br&gt;VLAN 60" vertex="1">
+          <mxGeometry height="38" width="48" x="450" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" edge="1" parent="1" source="c67" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c81" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes S. Tech&lt;/b&gt;&lt;br&gt;VLAN 70" vertex="1">
+          <mxGeometry height="38" width="48" x="570" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" edge="1" parent="1" source="c67" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c83" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes IT&lt;/b&gt;&lt;br&gt;VLAN 90" vertex="1">
+          <mxGeometry height="38" width="48" x="710" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" edge="1" parent="1" source="c70" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c85" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.printer;" value="&lt;b&gt;Imprimantes&lt;/b&gt;&lt;br&gt;VLAN 160" vertex="1">
+          <mxGeometry height="28" width="58" x="830" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" edge="1" parent="1" source="c70" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c87" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.misc.access_point;" value="&lt;b&gt;Bornes WiFi&lt;/b&gt;&lt;br&gt;VLAN 170" vertex="1">
+          <mxGeometry height="28" width="48" x="950" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" edge="1" parent="1" source="c70" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c89" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.laptop;" value="Clients WiFi" vertex="1">
+          <mxGeometry height="32" width="48" x="950" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" edge="1" parent="1" source="c89" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeWidth=1;" target="c91" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" connectable="0" parent="c92" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value=" WiFi NEOLINK-PRO " vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c94" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.misc.access_point;" value="&lt;b&gt;Bornes WiFi invité&lt;/b&gt;&lt;br&gt;VLAN 200" vertex="1">
+          <mxGeometry height="28" width="48" x="1070" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" edge="1" parent="1" source="c70" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c94" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.laptop;" value="Clients invités" vertex="1">
+          <mxGeometry height="32" width="48" x="1070" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" edge="1" parent="1" source="c94" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeWidth=1;" target="c96" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" connectable="0" parent="c97" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value=" WiFi NEOLINK-INVITE " vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4 - Atelier" id="4---Atelier">
+    <mxGraphModel dx="1431" dy="935" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f4e4;strokeColor=#8c8c8c;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;dashed=1;arcSize=3;" value="&lt;b&gt;Site atelier&lt;/b&gt;" vertex="1">
+          <mxGeometry height="430" width="1030" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dW6IdJXBRrTv8qNwGYYJ-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8c8c8c;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=14;dashed=1;arcSize=3;" value="&lt;b&gt;Baie C, hôte Hyper-V SRV-HV-03&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-weight:normal&quot;&gt;hôte 10.2.100.11, carte de gestion .21&lt;/span&gt;" vertex="1">
+          <mxGeometry height="340" width="260" x="60" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;BOX-OPA-ATELIER&lt;/b&gt;&lt;br&gt;opérateur A, fibre" vertex="1">
+          <mxGeometry height="32" width="50" x="560" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.routers.router;" value="&lt;b&gt;RTR-4G-ATELIER&lt;/b&gt;&lt;br&gt;opérateur B, 4G/5G" vertex="1">
+          <mxGeometry height="32" width="50" x="760" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=8;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.security.firewall;" value="&lt;b&gt;SRV-FWL-2A&lt;/b&gt;&lt;br&gt;.254 des VLAN" vertex="1">
+          <mxGeometry height="100" width="48" x="648" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" edge="1" parent="1" source="c99" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c105" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" connectable="0" parent="c106" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN1" vertex="1">
+          <mxGeometry relative="1" x="0.7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c108" edge="1" parent="1" source="c100" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c105" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" connectable="0" parent="c108" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value="WAN2" vertex="1">
+          <mxGeometry relative="1" x="0.7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.switches.workgroup_switch;" value="&lt;b&gt;SW-ATELIER&lt;/b&gt;&lt;br&gt;10.2.100.31" vertex="1">
+          <mxGeometry height="32" width="64" x="640" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" edge="1" parent="1" source="c105" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;" target="c110" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DC-03&lt;/b&gt;&lt;br&gt;10.2.10.1&lt;br&gt;RODC + DNS" vertex="1">
+          <mxGeometry height="48" width="36" x="190" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c113" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-DHCP-03&lt;/b&gt;&lt;br&gt;10.2.10.20" vertex="1">
+          <mxGeometry height="48" width="36" x="190" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c115" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.servers.fileserver;" value="&lt;b&gt;SRV-BCK-02&lt;/b&gt;&lt;br&gt;10.2.11.1, physique" vertex="1">
+          <mxGeometry height="48" width="36" x="190" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c117" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes Atelier&lt;/b&gt;&lt;br&gt;VLAN 80" vertex="1">
+          <mxGeometry height="38" width="48" x="420" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c119" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-ot" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Bancs de test OT&lt;/b&gt;&lt;br&gt;forêt neolink-atelier.internal" vertex="1">
+          <mxGeometry height="38" width="48" x="920" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="v2-ot-e" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="v2-ot" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.pc;" value="&lt;b&gt;Postes Administration&lt;/b&gt;&lt;br&gt;VLAN 100" vertex="1">
+          <mxGeometry height="38" width="48" x="540" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c121" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.printer;" value="&lt;b&gt;Imprimantes&lt;/b&gt;&lt;br&gt;VLAN 160" vertex="1">
+          <mxGeometry height="28" width="58" x="660" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c123" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.misc.access_point;" value="&lt;b&gt;Bornes WiFi&lt;/b&gt;&lt;br&gt;VLAN 170" vertex="1">
+          <mxGeometry height="28" width="48" x="780" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" edge="1" parent="1" source="c110" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;strokeWidth=1;" target="c125" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=11;shape=mxgraph.cisco.computers_and_peripherals.laptop;" value="Clients WiFi" vertex="1">
+          <mxGeometry height="32" width="48" x="900" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c128" edge="1" parent="1" source="c125" style="endArrow=none;html=1;rounded=0;strokeColor=#1f4e79;strokeWidth=1.5;dashed=1;strokeWidth=1;" target="c127" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" connectable="0" parent="c128" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;labelBackgroundColor=#ffffff;fontColor=#333333;" value=" WiFi NEOLINK-PRO " vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
