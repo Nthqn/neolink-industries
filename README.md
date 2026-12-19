@@ -2,7 +2,7 @@
 
 Redesign of the IT system of an industrial company that grew from 20 to 75 people across a head office and a remote workshop. The project covers the target architecture, a working lab that proves the technical choices fit together, and the operating scripts.
 
-Group project for the CESI engineering programme (FISA Informatique, UE 5.2, 2026), presented to a jury with a live demo. The full technical architecture document (DAT, in French) is in [`docs/`](docs/DAT.md).
+Group project for the CESI engineering programme (FISA Informatique, UE 5.2, 2026), presented to a jury with a live demo. The full technical architecture document (DAT, in French) is in [`docs/`](docs/DAT-NeoLink-Industries.pdf) (PDF, 57 pages, with a [Markdown version](docs/DAT.md)).
 
 ![Head office architecture](diagrams/phy-2-siege-coeur.png)
 
@@ -38,7 +38,8 @@ The lab runs on VMware Workstation across two PCs connected by an Ethernet cable
 
 ```
 docs/
-  DAT.md            Technical architecture document (French)
+  DAT-NeoLink-Industries.pdf  Technical architecture document (French, PDF)
+  DAT.md            Same document in Markdown
   images/           Diagrams used in the document
 diagrams/
   *.png             Physical and logical architecture
